@@ -1,0 +1,72 @@
+Si on a deux comptes GitHub, il y a deux choses à distinguer :
+
+L'auteur des commits (user.name et user.email)
+Le compte utilisé pour pousser sur GitHub (authentification)
+
+La meilleure pratique est de configurer chaque dépôt avec le compte approprié, plutôt que de modifier le --global à chaque fois.
+
+Option 1 : Configuration par dépôt (recommandée)
+
+git config user.name " "
+git config user.email " "
+
+Ces réglages sont stockés dans : .git/config et ne concernent que ce dépôt.
+
+Vérifier : on utilise git config --list --local
+
+Option 2 : Basculer globalement
+
+Quand tu veux changer partout :
+
+git config --global user.email ""
+Mais c'est facile d'oublier de changer avant un commit
+
+Ajout un fichier dans l'index avec la commande git add README.md 
+
+Le fichier passe : Working Directory
+        ↓
+   Staging Area
+
+Git est maintenant prêt à enregistrer ce fichier dans un commit.
+
+Règle importante
+
+On ne peut pas créer une nouvelle branche avant le premier commit.
+
+Ordre correct :
+
+git init
+git add .
+git commit -m "first commit"
+git branch dev
+
+git commit -m "first commit" 
+
+[master (root-commit) 072ab4a] first commit
+
+Le mot : root-commit signifie : premier commit de l'historique.
+
+Tentative de push : git push -u origin master
+
+Erreur : fatal: 'origin' does not appear to be a git repository
+Pourquoi ? Parce que tu n'as jamais ajouté de dépôt distant.
+
+Vérifions : git remote -v on aura probablement : (rien)
+
+Donc Git ne sait pas ce qu'est : origin
+
+Que représente "origin" ? origin est simplement un alias.
+
+Par exemple : git remote add origin https://github.com/user/note_github.git
+
+créerait :
+
+origin
+   ↓
+https://github.com/user/note_github.git
+
+Puis : git push -u origin master  fonctionnerait.
+
+git branch -M master
+
+-M signifie : --move --force c'est utilisé pour renommer une branche.
